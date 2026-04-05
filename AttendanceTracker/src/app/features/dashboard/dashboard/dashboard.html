@@ -1,0 +1,149 @@
+<div class="d-flex">
+
+  <!-- SIDEBAR -->
+   
+  <div class="sidebar bg-dark text-white p-3">
+    <h4>Attendance Tracker</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link text-white" routerLink="/dashboard">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link text-white" routerLink="/adduser">Add User</a></li>
+      <li class="nav-item"><a class="nav-link text-white" routerLink="/addrole">Add Role</a></li>
+      <li class="nav-item"><a class="nav-link text-white" routerLink="/addtimesheet">Add Timesheet</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content flex-grow-1">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-light bg-light px-3">
+      <!-- <span>Welcome, {{ username }}</span> -->
+      <button class="btn btn-danger" (click)="logout()">Logout</button>
+    </nav>
+
+    <!-- CARDS -->
+    <div class="container mt-4">
+      <div class="row">
+
+        <div class="col-md-4">
+          <div class="card shadow">
+            <div class="card-body">
+              <h5>Total Users</h5>
+              <h2>{{userCount}}</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow">
+            <div class="card-body">
+              <h5>Active Users</h5>
+              <h2>{{userCount}}</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow">
+            <div class="card-body">
+              <h5>New Today</h5>
+              <h2>{{userCount}}</h2>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+<div class="container mt-4">
+
+  <!-- TOP BUTTONS -->
+  <div class="mb-3">
+    <button class="btn btn-success me-2" data-bs-toggle="collapse" data-bs-target="#form" routerLink="/adduser">
+      Add User
+    </button>
+    <button class="btn btn-secondary me-2" routerLink="/addrole">Add Role</button>
+    <button class="btn btn-info" routerLink="/addtimesheet">Time Sheet</button>
+  </div>
+
+  <!-- FORM -->
+  <div id="form" class="collapse mb-4">
+    <div class="card p-3 shadow">
+
+      <form [formGroup]="userForm" (ngSubmit)="submit()">
+        <div class="row">
+
+          <div class="col-md-4">
+            <input class="form-control mb-2" placeholder="Username" formControlName="userName">
+          </div>
+
+          <div class="col-md-4">
+            <input class="form-control mb-2" placeholder="Email" formControlName="email">
+          </div>
+
+          <div class="col-md-4">
+            <select class="form-control mb-2" formControlName="gender">
+              <option value="">Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <input class="form-control mb-2" placeholder="Role" formControlName="roleName">
+          </div>
+
+          <div class="col-md-4">
+            <input class="form-control mb-2" placeholder="Contact" formControlName="phoneNumber">
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary mt-2">
+          {{ isEdit ? 'Update' : 'Save' }}
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <table class="table table-bordered table-striped shadow">
+
+    <thead class="table-light">
+      <tr>
+        <th>Id</th>
+        <th>UserName</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Role</th>
+        <th>Contact</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.userName }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.gender }}</td>
+        <td>{{ user.roleName }}</td>
+        <td>{{ user.phoneNumber }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm me-1" (click)="view(user)">View</button>
+          <button class="btn btn-warning btn-sm me-1" (click)="edit(user)">Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="delete(user.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+
+  </div>
+</div>
+<router-outlet></router-outlet>

@@ -1,0 +1,83 @@
+<div class="d-flex">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar bg-dark text-white p-3">
+        <h4>Attendance Tracker</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/adduser">Add User</a></li>
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/addrole">Add Role</a></li>
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/addtimesheet">Add Timesheet</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content flex-grow-1">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-light bg-light px-3">
+            <!-- <span>Welcome, {{ username }} </span> -->
+            <button class="btn btn-danger" (click)="logout()">Logout</button>
+        </nav>
+
+        <!-- CARDS -->
+        <div class="container mt-4">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5>Total Users</h5>
+                            <h2>{{userCount}}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5>Active Users</h5>
+                            <h2>{{userCount}}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5>New Today</h5>
+                            <h2>{{userCount}}</h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container mt-3">
+            <h3>Add Role</h3>
+
+            <form (ngSubmit)="addRole()" #roleForm="ngForm">
+
+                <!-- Role Name -->
+                <div class="mb-3">
+                    <label>Role Name</label>
+                    <input type="text" class="form-control" name="roleName" [(ngModel)]="role.roleName" required>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label>Description</label>
+                    <textarea class="form-control" name="description" [(ngModel)]="role.description" required>
+      </textarea>
+                </div>
+
+                <!-- Button -->
+                <button type="submit" class="btn btn-success">
+                    Save Role
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>

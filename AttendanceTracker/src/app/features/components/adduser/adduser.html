@@ -1,0 +1,140 @@
+<div class="d-flex">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar bg-dark text-white p-3">
+        <h4>Attendance Tracker</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/adduser">Add User</a></li>
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/addrole">Add Role</a></li>
+            <li class="nav-item"><a class="nav-link text-white" routerLink="/addtimesheet">Add Timesheet</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content flex-grow-1">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-light bg-light px-3">
+            <!-- <span>Welcome, {{ username }}</span> -->
+            <button class="btn btn-danger" (click)="logout()">Logout</button>
+        </nav>
+
+        <!-- CARDS -->
+        <div class="container mt-4">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5>Total Users</h5>
+                            <h2>{{userCount}}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5>Active Users</h5>
+                            <h2>{{userCount}}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5>New Today</h5>
+                            <h2>{{userCount}}</h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container mt-3">
+            <h3>Add User</h3>
+
+            <form (ngSubmit)="addUser()" #userForm="ngForm">
+
+                <!-- User Name -->
+                <div class="mb-3">
+                    <label>User Name</label>
+                    <input type="text" class="form-control" name="userName" [(ngModel)]="user.userName" required>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" class="form-control" name="passwordHash" [(ngModel)]="user.passwordHash"
+                        required>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" class="form-control" name="email" [(ngModel)]="user.email" required>
+                </div>
+
+                <!-- Role ID -->
+                <div class="mb-3">
+                    <label>Role ID</label>
+                    <input type="number" class="form-control" name="roleID" [(ngModel)]="user.roleID" required>
+
+                    <!-- <select [(ngModel)]="user.roleID" name="roleID" class="form-control">
+  <option *ngFor="let role of roles" [value]="role.id">
+    {{ role.roleName }}
+  </option>
+</select> -->
+                </div>
+
+                <div class="mb-3">
+                    <label>User FullName</label>
+                    <input type="text" class="form-control" name="fullName" [(ngModel)]="userDetails[0].fullName"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label>DOB</label>
+                    <input type="date" class="form-control" name="dob" [(ngModel)]="userDetails[0].dob" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Gender</label>
+                    <input type="text" class="form-control" name="gender" [(ngModel)]="userDetails[0].gender" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>PhoneNo</label>
+                    <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="userDetails[0].phoneNumber"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <input type="text" class="form-control" name="address" [(ngModel)]="userDetails[0].address"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Department</label>
+                    <input type="text" class="form-control" name="department" [(ngModel)]="userDetails[0].department"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Year</label>
+                    <input type="number" class="form-control" name="year" [(ngModel)]="userDetails[0].year" required>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-success">
+                    Save User
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>

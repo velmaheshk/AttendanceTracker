@@ -1,0 +1,39 @@
+<div class="login-container d-flex justify-content-center align-items-center">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-card shadow">
+
+    <h3 class="text-center mb-4">Login</h3>
+
+    <!-- Username -->
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" class="form-control" formControlName="userName" />
+
+      <div class="text-danger mt-1"
+        *ngIf="loginForm.get('userName')?.touched && loginForm.get('userName')?.invalid">
+        Username is required
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" formControlName="passwordHash" />
+
+      <div class="text-danger mt-1"
+        *ngIf="loginForm.get('passwordHash')?.touched && loginForm.get('passwordHash')?.invalid">
+        Password must be at least 4 characters
+      </div>
+    </div>
+
+    <!-- Button -->
+    <button type="submit" class="btn btn-primary w-100">
+      Login
+    </button>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3 text-center">
+      {{ errorMessage }}
+    </div>
+
+  </form>
+</div>
